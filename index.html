@@ -1,0 +1,19 @@
+<?php
+require_once 'config.php';
+$services = db()->query("SELECT * FROM services WHERE active=1 ORDER BY id")->fetchAll();
+$packages = db()->query("SELECT * FROM packages WHERE active=1 ORDER BY price")->fetchAll();
+$page_title = 'PixelKarya | Jasa Pembuatan Website';
+include 'includes/header.php';
+?>
+<section class="hero"><div class="container hero-grid"><div><div class="tag">JASA PEMBUATAN WEBSITE</div><h1>Bangun identitas digital bersama <span>PixelKarya.</span></h1><p class="lead">Membantu UMKM, sekolah, organisasi, dan individu memiliki website yang informatif, menarik, dan sesuai kebutuhan.</p><a class="btn" href="pesan.php">Konsultasi & Pesan Jasa →</a> <a class="btn alt" href="#layanan">Lihat Layanan</a></div><div class="hero-art"><div class="art-window"><div class="art-head">●　●　●　 pixelkarya.id</div><div class="art-content"><div class="art-banner">Website profesional<br>untuk kebutuhanmu</div><div class="art-boxes"><i></i><i></i><i></i></div><p class="muted">Desain rapi • Mudah digunakan • Responsif</p></div></div></div></div></section>
+<section class="section" id="layanan"><div class="container"><div class="section-title"><h2>Layanan Kami</h2><p class="muted">Layanan pembuatan dan pemeliharaan website sesuai kebutuhan pelanggan.</p></div><div class="grid">
+<?php foreach($services as $s): ?><article class="card"><div class="emoji"><?= e($s['icon']) ?></div><h3><?= e($s['name']) ?></h3><p class="muted"><?= e($s['description']) ?></p></article><?php endforeach; ?>
+</div></div></section>
+<section class="section tint" id="tentang"><div class="container about-grid"><div><div class="tag">TENTANG USAHA</div><h2>Solusi digital yang dimulai dari kebutuhan pelanggan.</h2><p class="muted">PixelKarya adalah usaha jasa teknologi informasi yang berfokus pada perancangan, pengembangan, dan pemeliharaan website sederhana. Kami mengutamakan komunikasi yang jelas, tampilan rapi, dan fungsi sesuai kebutuhan.</p><ul class="clean"><li>Konsultasi kebutuhan sebelum pengerjaan</li><li>Rancangan, fitur, dan biaya disepakati di awal</li><li>Pengujian sebelum website diserahkan</li><li>Panduan penggunaan dasar saat serah terima</li></ul></div><div class="profile"><h3>Profil Usaha</h3><p><b>Nama usaha</b><span>PixelKarya</span></p><p><b>Pemilik</b><span>Keyla Tri Alesia</span></p><p><b>Bidang</b><span>Jasa teknologi informasi</span></p><p><b>Lokasi</b><span>Majenang, Kabupaten Cilacap</span></p><p><b>Pelayanan</b><span>Online / berdasarkan janji</span></p><p><b>Target</b><span>UMKM, sekolah, organisasi, individu</span></p></div></div></section>
+<section class="section" id="paket"><div class="container"><div class="section-title"><h2>Paket Layanan</h2><p class="muted">Estimasi harga awal. Domain, hosting, dan layanan pihak ketiga dapat dihitung terpisah.</p></div><div class="grid">
+<?php foreach($packages as $p): ?><article class="card <?= $p['name']==='Standard'?'featured':'' ?>"><h3><?= e($p['name']) ?></h3><p class="muted"><?= e($p['description']) ?></p><div class="price"><?= rupiah($p['price']) ?></div><ul class="features"><?php foreach(explode('|',$p['features']) as $f): ?><li><?= e($f) ?></li><?php endforeach; ?></ul><a class="btn" href="pesan.php?paket=<?= (int)$p['id'] ?>">Pilih Paket</a></article><?php endforeach; ?>
+</div></div></section>
+<section class="section tint"><div class="container"><div class="section-title"><h2>Tahapan Pengerjaan</h2><p class="muted">Proses yang transparan dari konsultasi hingga serah terima.</p></div><div class="grid">
+<?php foreach(['Konsultasi kebutuhan','Penawaran harga dan jadwal','Perancangan struktur dan tampilan','Pengembangan website','Pengujian fungsi dan tampilan','Serah terima dan panduan dasar'] as $i=>$step): ?><article class="card"><div class="tag">TAHAP <?= $i+1 ?></div><h3><?= e($step) ?></h3></article><?php endforeach; ?>
+</div></div></section>
+<?php include 'includes/footer.php'; ?>
